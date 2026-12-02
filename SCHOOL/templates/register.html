@@ -71,20 +71,17 @@
     // returns true only if IDNO, LASTNAME and FIRSTNAME are all filled in;
     // otherwise shows the browser's "invalid" prompt on the first empty field
     function validate_fields() {
-        var ids = ['idno', 'lastname', 'firstname'];
-        for (var i = 0; i < ids.length; i++) {
-            var el = document.getElementById(ids[i]);
+        var fields = [['idno', 'IDNO'], ['lastname', 'LASTNAME'], ['firstname', 'FIRSTNAME']];
+        for (var i = 0; i < fields.length; i++) {
+            var el = document.getElementById(fields[i][0]);
             if (el.value.trim() === '') {
-                el.setCustomValidity('Please fill out this field.');
-                el.oninput = function () { this.setCustomValidity(''); };
-                el.reportValidity();
+                alert('Invalid: please fill in the ' + fields[i][1] + ' field.');
                 el.focus();
                 return false;
             }
         }
         return true;
     }
-
     function take_picture() {
         if (!validate_fields()) { return; }
         Webcam.snap(function (data_uri) {
